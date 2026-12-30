@@ -1,0 +1,69 @@
+
+CREATE DATABASE reading_tracker;
+
+USE reading_tracker;
+
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(6) NOT NULL
+);
+
+CREATE TABLE books (
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
+    book_name VARCHAR(100) NOT NULL,
+    total_pages INT NOT NULL,
+    read_pages INT DEFAULT 0,
+    date_added DATE DEFAULT (CURRENT_DATE),
+    user_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    UNIQUE (book_name, user_id)
+);
+
+-- Add Users
+INSERT INTO users (username, password)
+VALUES
+('sarah', '123456'),
+('mayar', '123456'),
+('batool', '123456'),
+('ruba', '123456');
+
+-- Sarah Books
+INSERT INTO books (user_id, book_name, total_pages, read_pages)
+VALUES
+(1, 'كليلة ودمنة', 250, 0),
+(1, 'تاجر البندقية', 180, 0),
+(1, 'الأمير الصغير', 120, 0),
+(1, 'حي بن يقظان', 100, 0),
+(1, 'البخلاء', 220, 0),
+(1, 'مسرحية أهل الكهف', 150, 0);
+
+-- Mayar Books
+INSERT INTO books (user_id, book_name, total_pages, read_pages)
+VALUES
+(2, 'ألف ليلة وليلة', 600, 0),
+(2, 'رحلات جلفر', 300, 0),
+(2, 'روبنسون كروزو', 350, 0),
+(2, 'مغامرات توم سوير', 280, 0),
+(2, 'سندباد البحري', 200, 0),
+(2, 'حول العالم في ثمانين يومًا', 320, 0);
+
+-- Batool Books
+INSERT INTO books (user_id, book_name, total_pages, read_pages)
+VALUES
+(3, 'الثلاثية', 450, 0),
+(3, 'الأيام', 300, 0),
+(3, 'دعاء الكروان', 220, 0),
+(3, 'عودة الروح', 400, 0),
+(3, 'عبقرية عمر', 250, 0),
+(3, 'عبقرية خالد', 280, 0);
+
+-- Ruba Books
+INSERT INTO books (user_id, book_name, total_pages, read_pages)
+VALUES
+(4, 'البؤساء', 800, 0),
+(4, 'جزيرة الكنز', 300, 0),
+(4, 'نساء صغيرات', 400, 0),
+(4, 'حديقة الأسرار', 350, 0),
+(4, 'آن في المرتفعات الخضراء', 320, 0),
+(4, 'ساق البامبو', 400, 0);
